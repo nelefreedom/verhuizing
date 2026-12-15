@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planbord verhuizing</title>
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1c1b19;--mute:#6b6760;--line:#e7e4df;--brick:#c8371e;--fys:#2f6f5e;--adm:#3b5b9a;--ver:#9a6b1f;--vast:#c8371e}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1918;--card:#252321;--ink:#eeebe6;--mute:#a19c94;--line:#3a3734}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0 12px 0 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);padding:6px 10px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.chip.off{opacity:.4}
+.stat{margin-left:auto;color:var(--mute);font-size:12px}
+#board{display:flex;gap:12px;padding:16px 18px;overflow-x:auto;align-items:flex-start;min-height:calc(100vh - 60px)}
+.col{flex:0 0 270px;background:transparent;border-radius:10px}
+.col h2{font-size:13px;margin:0 0 8px;display:flex;justify-content:space-between;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.list{min-height:40px;display:flex;flex-direction:column;gap:8px;padding:2px;border-radius:8px}
+.list.over{outline:2px dashed var(--brick)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;cursor:grab;display:flex;gap:8px;align-items:flex-start}
+.card.done .tt{text-decoration:line-through;color:var(--mute)}
+.card .bx{flex:0 0 18px;height:18px;border:1.5px solid var(--mute);border-radius:50%;cursor:pointer;background:transparent;padding:0;margin-top:1px}
+.card.doing .bx{border-color:var(--brick);background:linear-gradient(90deg,var(--brick) 50%,transparent 50%)}
+.card.done .bx{background:var(--fys);border-color:var(--fys)}
+.body{flex:1;min-width:0}
+.tt{line-height:1.3;word-wrap:break-word}
+.meta{display:flex;gap:6px;margin-top:6px;font-size:11px;color:var(--mute);align-items:center;flex-wrap:wrap}
+.lab{border-radius:4px;padding:1px 6px;color:#fff;font-size:11px}
+.l-fysiek{background:var(--fys)}.l-admin{background:var(--adm)}.l-verbouwing{background:var(--ver)}.l-vast{background:var(--vast)}
+.due.late{color:var(--brick);font-weight:600}
+.add{width:100%;border:1px dashed var(--line);background:transparent;color:var(--mute);border-radius:8px;padding:7px;font:inherit;cursor:pointer;margin-top:8px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:min(420px,92vw)}
+dialog label{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+dialog input,dialog select{width:100%;font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.row button{font:inherit;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.row .pri{background:var(--brick);color:#fff;border-color:var(--brick)}
+.row .del{margin-right:auto;color:var(--brick)}
+#msg{padding:20px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Planbord verhuizing</h1>
+  <div class="seg" id="grp"><button data-g="b" class="on">Per periode</button><button data-g="s">Per voortgang</button></div>
+  <div class="chips" id="labs"></div>
+  <div class="stat" id="stat"></div>
+</header>
+<div id="msg">Laden…</div>
+<div id="board" hidden></div>
+<dialog id="dlg"><form method="dialog" id="frm">
+  <label>Taak</label><input id="f_t" required>
+  <label>Deadline</label><input id="f_d" type="date">
+  <label>Periode</label><select id="f_b"></select>
+  <label>Spoor</label><select id="f_l"></select>
+  <label>Voortgang</label><select id="f_s"></select>
+  <div class="row"><button type="button" class="del" id="f_del">Verwijderen</button><button value="cancel" formnovalidate>Annuleren</button><button value="ok" class="pri">Opslaan</button></div>
+</form></dialog>
+<script>
+const BUCKETS=[["dec","December"],["jan","Januari"],["feb","Februari t/m 17-02"],["dagen","Verhuisdagen 18–22 feb"],["na","Na de verhuizing"],["verb","Verbouwing: minimaal klaar"]];
+const STAT=[["todo","Te doen"],["doing","Bezig"],["done","Klaar"]];
+const LABS=[["vast","Vaste datum"],["fysiek","Fysiek"],["admin","Administratie"],["verbouwing","Verbouwing"]];
+const NEXT={todo:"doing",doing:"done",done:"todo"};
+let tasks=new Map(), group="b", hidden=new Set(), col=null, editing=null;
+const $=s=>document.querySelector(s);
+const today=new Date().toISOString().slice(0,10);
+function fmt(d){if(!d)return"";const[y,m,dd]=d.split("-");return dd+"-"+m}
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+
+for(const[k,n]of LABS){const b=el("button","chip",n);b.onclick=()=>{hidden.has(k)?hidden.delete(k):hidden.add(k);b.classList.toggle("off");render()};$("#labs").append(b)}
+document.querySelectorAll("#grp button").forEach(b=>b.onclick=()=>{group=b.dataset.g;document.querySelectorAll("#grp button").forEach(x=>x.classList.toggle("on",x===b));render()});
+for(const[k,n]of BUCKETS)$("#f_b").append(new Option(n,k));
+for(const[k,n]of LABS)$("#f_l").append(new Option(n,k));
+for(const[k,n]of STAT)$("#f_s").append(new Option(n,k));
+
+function render(){
+  const board=$("#board");board.replaceChildren();
+  const cols=group==="b"?BUCKETS:STAT;
+  const all=[...tasks.entries()].map(([id,t])=>({id,...t}));
+  let done=all.filter(t=>t.s==="done").length;
+  $("#stat").textContent=done+" van "+all.length+" klaar";
+  for(const[k,n]of cols){
+    const items=all.filter(t=>(group==="b"?t.b:t.s)===k&&!hidden.has(t.l))
+      .sort((a,b)=>(group==="s"?0:(a.s==="done")-(b.s==="done"))||(a.d||"9").localeCompare(b.d||"9")||(a.o||0)-(b.o||0));
+    const c=el("section","col"),h=el("h2");h.append(el("span",null,n),el("span",null,String(items.length)));
+    const list=el("div","list");list.dataset.k=k;
+    list.ondragover=e=>{e.preventDefault();list.classList.add("over")};
+    list.ondragleave=()=>list.classList.remove("over");
+    list.ondrop=e=>{e.preventDefault();list.classList.remove("over");const id=e.dataTransfer.getData("text/plain");const t=tasks.get(id);if(!t)return;
+      const patch=group==="b"?{b:k}:{s:k};if((group==="b"?t.b:t.s)!==k)save(id,{...t,...patch})};
+    for(const t of items)list.append(card(t));
+    const add=el("button","add","+ Taak toevoegen");add.onclick=()=>openDlg(null,group==="b"?{b:k}:{s:k});
+    c.append(h,list,add);board.append(c);
+  }
+}
+function card(t){
+  const c=el("div","card "+t.s);c.draggable=true;
+  c.ondragstart=e=>e.dataTransfer.setData("text/plain",t.id);
+  const bx=el("button","bx");bx.title="Voortgang wisselen";bx.setAttribute("aria-label","Voortgang: "+t.s);
+  bx.onclick=e=>{e.stopPropagation();save(t.id,{...tasks.get(t.id),s:NEXT[t.s]})};
+  const b=el("div","body");b.append(el("div","tt",t.t));
+  const m=el("div","meta");const lb=LABS.find(x=>x[0]===t.l);if(lb)m.append(el("span","lab l-"+t.l,lb[1]));
+  if(group==="s"){const bk=BUCKETS.find(x=>x[0]===t.b);if(bk)m.append(el("span",null,bk[1]))}
+  if(t.d)m.append(el("span","due"+(t.d<today&&t.s!=="done"?" late":""),"📅 "+fmt(t.d)));
+  b.append(m);c.append(bx,b);c.onclick=()=>openDlg(t.id);
+  return c;
+}
+function openDlg(id,preset){
+  editing=id;const t=id?tasks.get(id):{t:"",d:"",b:"dec",l:"fysiek",s:"todo",...preset};
+  $("#f_t").value=t.t;$("#f_d").value=t.d||"";$("#f_b").value=t.b;$("#f_l").value=t.l;$("#f_s").value=t.s;
+  $("#f_del").hidden=!id;$("#dlg").showModal();
+}
+$("#dlg").addEventListener("close",()=>{
+  if($("#dlg").returnValue!=="ok")return;
+  const d={t:$("#f_t").value.trim(),d:$("#f_d").value,b:$("#f_b").value,l:$("#f_l").value,s:$("#f_s").value};
+  if(!d.t)return;
+  if(editing)save(editing,{...tasks.get(editing),...d});
+  else{const id="u"+Date.now().toString(36);save(id,{...d,o:Date.now()})}
+});
+$("#f_del").onclick=async()=>{const id=editing;$("#dlg").close();if(id&&col){try{await col.doc(id).delete()}catch(e){console.error(e)}}};
+async function save(id,data){
+  const old=tasks.get(id);tasks.set(id,data);render();
+  if(!col)return;
+  try{await col.doc(id).set(data)}catch(e){console.error(e);if(old)tasks.set(id,old);else tasks.delete(id);render();alertMsg("Opslaan mislukt")}
+}
+function alertMsg(s){$("#stat").textContent=s}
+(async()=>{
+  const timer=setTimeout(()=>{$("#msg").textContent="Planbord laadt niet. Ververs de pagina later."},10000);
+  const db=await claude.use("db");
+  if(!db){clearTimeout(timer);$("#msg").textContent="Planbord niet beschikbaar: log in bij Claude.";return}
+  col=db.collection("tasks");
+  col.onSnapshot(snap=>{
+    clearTimeout(timer);
+    const m=new Map();for(const d of snap.docs)m.set(d.id,{...d.data()});
+    tasks=m;$("#msg").hidden=true;$("#board").hidden=false;
+    if(!m.size&&!snap.metadata?.fromCache){$("#msg").hidden=false;$("#msg").textContent="Nog geen taken."}
+    render();
+  },err=>{clearTimeout(timer);console.error(err);$("#msg").textContent="Kan taken niet laden."});
+})();
+</script>
+</body>
+</html>
