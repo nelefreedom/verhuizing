@@ -83,8 +83,6 @@ function render(){
   const board=$("#board");board.replaceChildren();
   const cols=group==="b"?BUCKETS:STAT;
   const all=[...tasks.entries()].map(([id,t])=>({id,...t}));
-  let done=all.filter(t=>t.s==="done").length;
-  $("#stat").textContent=done+" van "+all.length+" klaar";
   for(const[k,n]of cols){
     const items=all.filter(t=>(group==="b"?t.b:t.s)===k&&!hidden.has(t.l))
       .sort((a,b)=>(group==="s"?0:(a.s==="done")-(b.s==="done"))||(a.d||"9").localeCompare(b.d||"9")||(a.o||0)-(b.o||0));
