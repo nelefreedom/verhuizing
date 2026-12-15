@@ -40,11 +40,11 @@ Minimaal nodig in Spakenburgstraat 43 vanaf 18-02 (bespreken met aannemer op 18-
 - [ ] Stroom en internet
 - [ ] Eén stofvrije, afsluitbare slaapkamer
 - [ ] Afsluitbare ruimte voor de katten
-- [ ] Plek voor de dozen en meubels, uit het stof
+- [ ] Plek voor álle dozen en meubels, uit het stof (geen externe opslag)
 - [ ] Luke's kamer: ja/nee per 18-02
 
 ## Open vragen
 
-- [ ] Opslag tijdens de verbouwing: in het huis zelf (één ruimte) of externe opslag?
+- [x] Opslag tijdens de verbouwing: geen externe opslag, alles gaat naar Spakenburgstraat 43 (besloten 15-12)
 - [ ] Verhuizen met een gehuurd busje en helpers of met een verhuisbedrijf?
 - [ ] Welke dag doorgeven als verhuisdatum aan de gemeente: 18-02 of later?

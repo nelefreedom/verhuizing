@@ -5,7 +5,7 @@ Volgorde = wanneer. Zoveel mogelijk in december.
 ## December 2026 (nu)
 
 **Beslissen**
-- [ ] Opslag tijdens de verbouwing: in het huis of extern? Bij extern: offertes opvragen, boeken voor half februari
+- [x] Geen externe opslag: alles gaat naar Spakenburgstraat 43. Met aannemer afspreken welke ruimte stofvrij blijft voor spullen
 - [ ] Busje en helpers, of verhuisbedrijf? Bij verhuisbedrijf: nu offertes, februari raakt vol
 - [ ] Verhuisdagen kiezen binnen 18 t/m 21-02 en vastzetten in de agenda
 
