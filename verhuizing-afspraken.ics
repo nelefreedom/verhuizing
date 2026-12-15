@@ -1,0 +1,191 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//verhuizing//NL
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:Europe/Amsterdam
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:verhuizing-0-20261216T200000@nele
+DTSTAMP:20261215T150000Z
+DTSTART;TZID=Europe/Amsterdam:20261216T200000
+DTEND;TZID=Europe/Amsterdam:20261216T210000
+SUMMARY:Verhuizing: beslissen opslag en busje/verhuisbedrijf, offertes opvragen
+DESCRIPTION:Zie README open vragen. Bij verhuisbedrijf of externe opslag: offertes nu aanvragen voor 18-21 feb.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verhuizing: beslissen opslag en busje/verhuisbedrijf\, offertes opvragen
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:verhuizing-1-20261219T100000@nele
+DTSTAMP:20261215T150000Z
+DTSTART;TZID=Europe/Amsterdam:20261219T100000
+DTEND;TZID=Europe/Amsterdam:20261219T130000
+SUMMARY:Verhuizing: rondgang ontspullen per kamer
+DESCRIPTION:Per kamer: mee / verkopen / weggeven / kringloop / grofvuil. Foto's maken voor Marktplaats.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verhuizing: rondgang ontspullen per kamer
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:verhuizing-2-20261220T110000@nele
+DTSTAMP:20261215T150000Z
+DTSTART;TZID=Europe/Amsterdam:20261220T110000
+DTEND;TZID=Europe/Amsterdam:20261220T120000
+SUMMARY:Verhuizing: Marktplaats, kringloop en grofvuil afspreken
+DESCRIPTION:Advertenties plaatsen. Kringloop ophaalafspraak. Grofvuil Amsterdam: alleen op afspraak.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verhuizing: Marktplaats\, kringloop en grofvuil afspreken
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:verhuizing-3-20261221T193000@nele
+DTSTAMP:20261215T150000Z
+DTSTART;TZID=Europe/Amsterdam:20261221T193000
+DTEND;TZID=Europe/Amsterdam:20261221T203000
+SUMMARY:Verhuizing: lijst organisaties met mijn adres
+DESCRIPTION:Bronnen: bankafschriften (incasso's)\, mail zoeken op Glitterstraat\, huishoudboekje. Zie administratie.md.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verhuizing: lijst organisaties met mijn adres
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:verhuizing-4-20261222T193000@nele
+DTSTAMP:20261215T150000Z
+DTSTART;TZID=Europe/Amsterdam:20261222T193000
+DTEND;TZID=Europe/Amsterdam:20261222T203000
+SUMMARY:Verhuizing: energie, water, internet aanmelden + opstal Spakenburg
+DESCRIPTION:Verhuizing aanmelden per 18-02. Internet heeft weken nodig. Opstalverzekering Spakenburgstraat 43 per 18-02.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verhuizing: energie\, water\, internet aanmelden + opstal Spakenburg
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:verhuizing-5-20261223T193000@nele
+DTSTAMP:20261215T150000Z
+DTSTART;TZID=Europe/Amsterdam:20261223T193000
+DTEND;TZID=Europe/Amsterdam:20261223T200000
+SUMMARY:Verhuizing: huisarts, tandarts, apotheek checken
+DESCRIPTION:Valt 1107 WN in hun werkgebied? Ook voor Luke.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verhuizing: huisarts\, tandarts\, apotheek checken
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:verhuizing-6-20261227T100000@nele
+DTSTAMP:20261215T150000Z
+DTSTART;TZID=Europe/Amsterdam:20261227T100000
+DTEND;TZID=Europe/Amsterdam:20261227T130000
+SUMMARY:Verhuizing: schuur en vliering leeg, dozen verzamelen
+DESCRIPTION:Dozen gratis via Marktplaats. Tape\, stift\, noppenfolie.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verhuizing: schuur en vliering leeg\, dozen verzamelen
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:verhuizing-7-20261228T100000@nele
+DTSTAMP:20261215T150000Z
+DTSTART;TZID=Europe/Amsterdam:20261228T100000
+DTEND;TZID=Europe/Amsterdam:20261228T120000
+SUMMARY:Verhuizing: Luke ruimt zijn kamer op
+DESCRIPTION:Samen met Luke.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verhuizing: Luke ruimt zijn kamer op
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:verhuizing-8-20261229T100000@nele
+DTSTAMP:20261215T150000Z
+DTSTART;TZID=Europe/Amsterdam:20261229T100000
+DTEND;TZID=Europe/Amsterdam:20261229T120000
+SUMMARY:Verhuizing: spullen uit opslag ophalen
+DESCRIPTION:Zwart bureau-ladekastje\, Luke's kleed\, 3 dozen Luke. Direct naar Spakenburgstraat 43.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verhuizing: spullen uit opslag ophalen
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:verhuizing-9-20261230T100000@nele
+DTSTAMP:20261215T150000Z
+DTSTART;TZID=Europe/Amsterdam:20261230T100000
+DTEND;TZID=Europe/Amsterdam:20261230T130000
+SUMMARY:Verhuizing: inpakken wat tot maart niet nodig is
+DESCRIPTION:Boeken\, kleding ander seizoen\, decoratie\, archief. Label per kamer nieuw huis.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verhuizing: inpakken wat tot maart niet nodig is
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:verhuizing-10-20270121T090000@nele
+DTSTAMP:20261215T150000Z
+DTSTART;TZID=Europe/Amsterdam:20270121T090000
+DTEND;TZID=Europe/Amsterdam:20270121T093000
+SUMMARY:Verhuizing doorgeven gemeente + PostNL doorsturen
+DESCRIPTION:mijn.amsterdam.nl met DigiD\, voor jou en Luke. PostNL: post doorsturen vanaf 18-02.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Verhuizing doorgeven gemeente + PostNL doorsturen
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:verhuizing-11-20270218T094500@nele
+DTSTAMP:20261215T150000Z
+DTSTART;TZID=Europe/Amsterdam:20270218T094500
+DTEND;TZID=Europe/Amsterdam:20270218T120000
+SUMMARY:Levering Spakenburgstraat 43
+DESCRIPTION:09:45 eindinspectie woning (foto's\, meterstanden). 10:45 notaris NVA\, De Lairessestraat 156A.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Levering Spakenburgstraat 43
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:verhuizing-12-20270222T090000@nele
+DTSTAMP:20261215T150000Z
+DTSTART;TZID=Europe/Amsterdam:20270222T090000
+DTEND;TZID=Europe/Amsterdam:20270222T113000
+SUMMARY:Oplevering Glitterstraat 5
+DESCRIPTION:09:00 eindinspectie (leeg\, bezemschoon\, alle sleutels\, meterstanden). 10:00 notaris NVA.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Oplevering Glitterstraat 5
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
