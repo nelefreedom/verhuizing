@@ -33,10 +33,10 @@ TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:verhuizing-1-20261219T100000@nele
+UID:verhuizing-1-20261219T150000@nele
 DTSTAMP:20261215T150000Z
-DTSTART;TZID=Europe/Amsterdam:20261219T100000
-DTEND;TZID=Europe/Amsterdam:20261219T130000
+DTSTART;TZID=Europe/Amsterdam:20261219T150000
+DTEND;TZID=Europe/Amsterdam:20261219T180000
 SUMMARY:Verhuizing: rondgang ontspullen per kamer
 DESCRIPTION:Per kamer: mee / verkopen / weggeven / kringloop / grofvuil. Foto's maken voor Marktplaats.
 BEGIN:VALARM
@@ -59,10 +59,10 @@ TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:verhuizing-3-20261221T193000@nele
+UID:verhuizing-3-20261228T103000@nele
 DTSTAMP:20261215T150000Z
-DTSTART;TZID=Europe/Amsterdam:20261221T193000
-DTEND;TZID=Europe/Amsterdam:20261221T203000
+DTSTART;TZID=Europe/Amsterdam:20261228T103000
+DTEND;TZID=Europe/Amsterdam:20261228T113000
 SUMMARY:Verhuizing: lijst organisaties met mijn adres
 DESCRIPTION:Bronnen: bankafschriften (incasso's)\, mail zoeken op Glitterstraat\, huishoudboekje. Zie administratie.md.
 BEGIN:VALARM
@@ -72,10 +72,10 @@ TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:verhuizing-4-20261222T193000@nele
+UID:verhuizing-4-20261229T100000@nele
 DTSTAMP:20261215T150000Z
-DTSTART;TZID=Europe/Amsterdam:20261222T193000
-DTEND;TZID=Europe/Amsterdam:20261222T203000
+DTSTART;TZID=Europe/Amsterdam:20261229T100000
+DTEND;TZID=Europe/Amsterdam:20261229T110000
 SUMMARY:Verhuizing: energie, water, internet aanmelden + opstal Spakenburg
 DESCRIPTION:Verhuizing aanmelden per 18-02. Internet heeft weken nodig. Opstalverzekering Spakenburgstraat 43 per 18-02.
 BEGIN:VALARM
@@ -85,10 +85,10 @@ TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:verhuizing-5-20261223T193000@nele
+UID:verhuizing-5-20261230T100000@nele
 DTSTAMP:20261215T150000Z
-DTSTART;TZID=Europe/Amsterdam:20261223T193000
-DTEND;TZID=Europe/Amsterdam:20261223T200000
+DTSTART;TZID=Europe/Amsterdam:20261230T100000
+DTEND;TZID=Europe/Amsterdam:20261230T103000
 SUMMARY:Verhuizing: huisarts, tandarts, apotheek checken
 DESCRIPTION:Valt 1107 WN in hun werkgebied? Ook voor Luke.
 BEGIN:VALARM
@@ -111,10 +111,10 @@ TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:verhuizing-7-20261228T100000@nele
+UID:verhuizing-7-20261223T130000@nele
 DTSTAMP:20261215T150000Z
-DTSTART;TZID=Europe/Amsterdam:20261228T100000
-DTEND;TZID=Europe/Amsterdam:20261228T120000
+DTSTART;TZID=Europe/Amsterdam:20261223T130000
+DTEND;TZID=Europe/Amsterdam:20261223T150000
 SUMMARY:Verhuizing: Luke ruimt zijn kamer op
 DESCRIPTION:Samen met Luke.
 BEGIN:VALARM
@@ -124,10 +124,10 @@ TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:verhuizing-8-20261229T100000@nele
+UID:verhuizing-8-20261224T100000@nele
 DTSTAMP:20261215T150000Z
-DTSTART;TZID=Europe/Amsterdam:20261229T100000
-DTEND;TZID=Europe/Amsterdam:20261229T120000
+DTSTART;TZID=Europe/Amsterdam:20261224T100000
+DTEND;TZID=Europe/Amsterdam:20261224T120000
 SUMMARY:Verhuizing: spullen uit opslag ophalen
 DESCRIPTION:Zwart bureau-ladekastje\, Luke's kleed\, 3 dozen Luke. Direct naar Spakenburgstraat 43.
 BEGIN:VALARM
@@ -137,10 +137,10 @@ TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:verhuizing-9-20261230T100000@nele
+UID:verhuizing-9-20261224T130000@nele
 DTSTAMP:20261215T150000Z
-DTSTART;TZID=Europe/Amsterdam:20261230T100000
-DTEND;TZID=Europe/Amsterdam:20261230T130000
+DTSTART;TZID=Europe/Amsterdam:20261224T130000
+DTEND;TZID=Europe/Amsterdam:20261224T160000
 SUMMARY:Verhuizing: inpakken wat tot maart niet nodig is
 DESCRIPTION:Boeken\, kleding ander seizoen\, decoratie\, archief. Label per kamer nieuw huis.
 BEGIN:VALARM
