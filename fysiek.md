@@ -7,7 +7,7 @@ Volgorde = wanneer. Zoveel mogelijk in december.
 **Beslissen**
 - [x] Geen externe opslag: alles gaat naar Spakenburgstraat 43. Met aannemer afspreken welke ruimte stofvrij blijft voor spullen
 - [ ] Busje en helpers, of verhuisbedrijf? Bij verhuisbedrijf: nu offertes, februari raakt vol
-- [ ] Verhuisdagen kiezen binnen 18 t/m 21-02 en vastzetten in de agenda
+- [x] Verhuisdagen: 18 t/m 22-02 (besloten 15-12)
 
 **Ontspullen** (alles wat niet mee hoeft, gaat nu al weg)
 - [ ] Rondgang per kamer: mee / verkopen / weggeven / kringloop / grofvuil
@@ -37,7 +37,7 @@ Volgorde = wanneer. Zoveel mogelijk in december.
 - [ ] Koelkast en vriezer leegeten
 - [ ] "Open eerst"-doos: beddengoed, handdoeken, toiletspullen, medicijnen, opladers, kattenbak en voer, gereedschap, waterkoker, documenten
 
-## Verhuisdagen 18 t/m 21-02-2027
+## Verhuisdagen 18 t/m 22-02-2027
 
 - [ ] Do 18-02, 09:45: eindinspectie Spakenburgstraat; foto's en meterstanden
 - [ ] Do 18-02, 10:45: notaris

@@ -25,7 +25,7 @@ Bijgewerkt: 15-12-2026
 | ma 25-01-2027 | Waarborg of bankgarantie € 41.000 bij de notaris | koopakte art. 8 |
 | do 04-02-2027 | Hypotheekstukken bij de notaris (10 werkdagen vóór levering) | koopakte art. 9 |
 | **do 18-02-2027** | **Levering Spakenburgstraat 43**: eindinspectie 09:45, notaris 10:45 | koopakte art. 9 (getekend 10-12-2026) |
-| 18 t/m 21-02 | Verhuizen | |
+| 18 t/m 22-02 | Verhuizen | besloten 15-12 |
 | **ma 22-02-2027** | **Levering Glitterstraat 5**: eindinspectie 09:00, notaris 10:00. Huis ontruimd | koopakte Glitterstraat 5 |
 
 Let op: `📌 Huizenjacht.md` noemt nog 25-02 als levering Spakenburgstraat (concept-akte). De getekende akte zegt 18-02.
