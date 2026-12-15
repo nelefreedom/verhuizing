@@ -19,7 +19,6 @@ Volgorde = wanneer. Zoveel mogelijk in december.
 
 **Spullen**
 - [ ] Verhuisdozen verzamelen (gratis via Marktplaats) plus tape, stift, noppenfolie
-- [ ] Spullen in externe opslag terughalen of direct naar Spakenburgstraat brengen (lijst in `Klussen.md`: zwart bureau-ladekastje, Luke's kleed, 3 dozen Luke)
 - [ ] Wat al naar Spakenburgstraat kan en niet in de weg staat bij de verbouwing: alvast brengen
 
 ## Januari 2027
@@ -44,6 +43,7 @@ Volgorde = wanneer. Zoveel mogelijk in december.
 - [ ] Do 18-02, 10:45: notaris
 - [ ] Katten eerst in één afgesloten kamer in het nieuwe huis, met bak, voer en mand
 - [ ] Transport
+- [ ] Spullen bij Marc in de berging meenemen (zwart bureau-ladekastje, Luke's kleed, dozen)
 - [ ] Bedden als eerste in elkaar
 
 ## Oplevering Glitterstraat 5, ma 22-02-2027
