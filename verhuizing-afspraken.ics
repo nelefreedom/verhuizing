@@ -98,10 +98,10 @@ TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:verhuizing-6-20261227T100000@nele
+UID:verhuizing-6-20261227T133000@nele
 DTSTAMP:20261215T150000Z
-DTSTART;TZID=Europe/Amsterdam:20261227T100000
-DTEND;TZID=Europe/Amsterdam:20261227T130000
+DTSTART;TZID=Europe/Amsterdam:20261227T133000
+DTEND;TZID=Europe/Amsterdam:20261227T163000
 SUMMARY:Verhuizing: schuur en vliering leeg, dozen verzamelen
 DESCRIPTION:Dozen gratis via Marktplaats. Tape\, stift\, noppenfolie.
 BEGIN:VALARM
